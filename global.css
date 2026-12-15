@@ -1,0 +1,226 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@source "./app/**/*.{js,jsx,ts,tsx}";
+@source "./src/**/*.{js,jsx,ts,tsx}";
+@source "./components/**/*.{js,jsx,ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    /* Colors - OKLCH converted to HEX for React Native compatibility */
+    --background: #FCFCFC;
+    --foreground: #171717;
+    --card: #FCFCFC;
+    --card-foreground: #171717;
+    --popover: #FCFCFC;
+    --popover-foreground: #525252;
+    --primary: #FFD700;
+    --primary-foreground: #1E2723;
+    --primary-background-sub: #fff2a5;
+    --secondary: #FDFDFD;
+    --secondary-foreground: #171717;
+    --muted: #EDEDED;
+    --muted-foreground: #202020;
+    --accent: #EDEDED;
+    --accent-foreground: #202020;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFCFC;
+    --border: #DFDFDF;
+    --input: #F6F6F6;
+    --ring: #FFD700;
+
+    /* System / UI Components */
+    --sidebar: #FCFCFC;
+    --sidebar-foreground: #171717;
+    --sidebar-primary: #FFD700;
+    --sidebar-primary-foreground: #1E2723;
+    --sidebar-accent: #EDEDED;
+    --sidebar-accent-foreground: #202020;
+    --sidebar-border: #DFDFDF;
+    --sidebar-ring: #FFD700;
+
+    /* Typography & Structure */
+    --radius: 8px;
+    --tracking-normal: 0.4px;
+
+    /* Brand & Accent Blue Colors */
+    --brand-blue: #0066FF;
+    --brand-blue-light: #008CE7;
+    --brand-blue-royal: #2563EB;
+}
+
+.dark {
+    --background: #121212;
+    --foreground: #E2E8F0;
+    --card: #171717;
+    --card-foreground: #E2E8F0;
+    --popover: #242424;
+    --popover-foreground: #A9A9A9;
+    --primary: #FFD700;
+    --primary-foreground: #121212;
+    --secondary: #242424;
+    --secondary-foreground: #FAFAFA;
+    --muted: #1F1F1F;
+    --muted-foreground: #A2A2A2;
+    --accent: #313131;
+    --accent-foreground: #FAFAFA;
+    --destructive: #541C15;
+    --destructive-foreground: #EDE9E8;
+    --border: #292929;
+    --input: #242424;
+    --ring: #FFD700;
+
+    --sidebar: #121212;
+    --sidebar-foreground: #898989;
+    --sidebar-primary: #FFD700;
+    --sidebar-primary-foreground: #DDE8E3;
+    --sidebar-accent: #313131;
+    --sidebar-accent-foreground: #FAFAFA;
+    --sidebar-border: #292929;
+    --sidebar-ring: #FFD700;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --font-sans: Outfit;
+    --font-sans-light: Outfit-Light;
+    --font-sans-regular: Outfit-Regular;
+    --font-sans-medium: Outfit-Medium;
+    --font-sans-semibold: Outfit-SemiBold;
+    --font-sans-bold: Outfit-Bold;
+    --font-sans-extrabold: Outfit-ExtraBold;
+    --font-gevora: Gevora;
+    --font-serif: poppins;
+    --font-mono: monospace;
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    --tracking-normal: var(--tracking-normal);
+
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --text-3xl: 30px;
+    --text-4xl: 36px;
+
+    --font-weight-thin: 100;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-heavy: 900;
+}
+
+/* FIXED UTILITIES FOR EXPO COMPATIBILITY */
+@utility bg-background {
+    background-color: var(--background);
+}
+
+@utility bg-card {
+    background-color: var(--card);
+}
+
+@utility text-foreground {
+    color: var(--foreground);
+}
+
+@utility text-muted-foreground {
+    color: var(--muted-foreground);
+}
+
+@utility border-border {
+    border-color: var(--border);
+}
+
+/* FIXED: Aligned Outfit & Gevora utilities with ma_der app */
+@utility font-sans-light {
+    font-family: Outfit-Light;
+}
+
+@utility font-sans-regular {
+    font-family: Outfit-Regular;
+}
+
+@utility font-sans-medium {
+    font-family: Outfit-Medium;
+}
+
+@utility font-sans-semibold {
+    font-family: Outfit-SemiBold;
+}
+
+@utility font-sans-bold {
+    font-family: Outfit-Bold;
+}
+
+@utility font-sans-extrabold {
+    font-family: Outfit-ExtraBold;
+}
+
+@utility font-gudlak {
+    font-family: Gevora;
+}
+
+@utility font-title {
+    font-family: Gevora;
+}
+
+@utility font-gevora {
+    font-family: Gevora;
+}
+
+/* BLUE FONT UTILITIES FOR REACT NATIVE / NATIVEWIND */
+@utility text-brand-blue {
+    color: #0066FF;
+}
+
+@utility text-blue-accent {
+    color: #008CE7;
+}
+
+@utility text-royal-blue {
+    color: #2563EB;
+}
+
+@utility text-sky-blue {
+    color: #0284C7;
+}
+
+@import "nativewind/theme";
